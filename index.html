@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>SpaceTrack — Space Intelligence Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>SPACE<span class="brand-light">TRACK</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#asteroids"><span>◉</span> Asteroid Watch</a>
+        <a class="nav-link" href="#launches"><span>↗</span> Launch Schedule</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="live-indicator"><span class="pulse"></span> LIVE DATA CONNECTION</div>
+        <div class="side-note">Exploring what's happening beyond Earth.</div>
+        <a class="nav-link" href="#about"><span>ⓘ</span> About this project</a>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">SPACE INTELLIGENCE <span>/</span> OVERVIEW</div>
+        <div class="top-actions">
+          <span class="updated-label" id="lastUpdated">Waiting for data…</span>
+          <button class="refresh-button" id="refreshButton"><span>↻</span> Refresh data</button>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">MISSION CONTROL / EARTH ORBIT</div>
+          <h1>Space, <span>within reach.</span></h1>
+          <p>Track near-Earth asteroids and explore the upcoming launch schedule.</p>
+        </div>
+        <div class="date-chip"><span class="status-dot"></span><span id="currentDate">—</span></div>
+      </section>
+
+      <div class="notice" id="notice" role="status">Connecting to NASA and Launch Library 2…</div>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top"><span>ASTEROIDS TRACKED</span><span class="stat-icon purple">◉</span></div>
+          <div class="stat-value" id="totalAsteroids">—</div>
+          <div class="stat-foot">Near-Earth objects in selected window</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>POTENTIALLY HAZARDOUS</span><span class="stat-icon orange">⚠</span></div>
+          <div class="stat-value" id="hazardousAsteroids">—</div>
+          <div class="stat-foot">Flagged by NASA NeoWs</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>UPCOMING LAUNCHES</span><span class="stat-icon blue">↗</span></div>
+          <div class="stat-value" id="totalLaunches">—</div>
+          <div class="stat-foot">Launch Library 2 results</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>LARGEST EST. DIAMETER</span><span class="stat-icon green">⌀</span></div>
+          <div class="stat-value" id="largestAsteroid">—</div>
+          <div class="stat-foot">Among asteroids in selected window</div>
+        </article>
+      </section>
+
+      <section class="section-block" id="asteroids">
+        <div class="section-heading">
+          <div><div class="eyebrow">NASA / NEAR-EARTH OBJECTS</div><h2>Asteroid intelligence</h2></div>
+          <span class="section-tag">NEXT 7 DAYS</span>
+        </div>
+        <div class="charts-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h3>Asteroid size distribution</h3><p>Estimated maximum diameter, grouped into size ranges</p></div><span class="chart-index">01</span></div>
+            <div class="chart-wrap"><canvas id="diameterChart"></canvas></div>
+            <div class="chart-reason">Why this chart? A bar chart makes it easier to compare how many detected objects fall into each estimated size range.</div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h3>Hazard classification</h3><p>Potentially hazardous vs. other tracked objects</p></div><span class="chart-index">02</span></div>
+            <div class="chart-wrap doughnut-wrap"><canvas id="hazardChart"></canvas></div>
+            <div class="chart-reason">Why this chart? A doughnut chart communicates the proportion of objects NASA flags as potentially hazardous.</div>
+          </article>
+          <article class="panel chart-panel wide-panel">
+            <div class="panel-heading"><div><h3>Close approach timeline</h3><p>Number of asteroid approaches by date</p></div><span class="chart-index">03</span></div>
+            <div class="chart-wrap"><canvas id="timelineChart"></canvas></div>
+            <div class="chart-reason">Why this chart? A line chart highlights changes in the number of close approaches across the selected dates.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="launches">
+        <div class="section-heading">
+          <div><div class="eyebrow">THE SPACE DEVS / LAUNCH LIBRARY 2</div><h2>Launch activity</h2></div>
+          <span class="section-tag blue-tag">UPCOMING</span>
+        </div>
+        <div class="launch-layout">
+          <article class="panel launch-chart-panel">
+            <div class="panel-heading"><div><h3>Launches by provider</h3><p>Upcoming launches grouped by launch service provider</p></div><span class="chart-index">04</span></div>
+            <div class="chart-wrap"><canvas id="providerChart"></canvas></div>
+            <div class="chart-reason">Why this chart? Grouping launches by provider helps compare which organizations have the most scheduled activity in the returned results.</div>
+          </article>
+          <article class="panel upcoming-panel">
+            <div class="panel-heading"><div><h3>Next on the pad</h3><p>Upcoming launch records</p></div><span class="section-tag">LIVE FEED</span></div>
+            <div id="launchList" class="launch-list"><div class="loading-line">Loading launch schedule…</div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div><div class="eyebrow">NASA / OBJECT DIRECTORY</div><h2>Asteroid watchlist</h2></div>
+          <input class="search-input" id="asteroidSearch" type="search" placeholder="Search asteroid name…" aria-label="Search asteroid name">
+        </div>
+        <article class="panel table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>OBJECT</th><th>CLOSE APPROACH</th><th>EST. DIAMETER</th><th>VELOCITY</th><th>MISS DISTANCE</th><th>STATUS</th></tr></thead>
+              <tbody id="asteroidTable"><tr><td colspan="6" class="empty-cell">Waiting for NASA data…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-footer" id="tableFooter">NASA NeoWs feed</div>
+        </article>
+      </section>
+
+      <footer id="about">
+        <div class="footer-brand">✦ SPACETRACK</div>
+        <p>Educational dashboard powered by NASA NeoWs and The Space Devs Launch Library 2. Not an official NASA product.</p>
+        <div class="footer-links"><a href="https://api.nasa.gov/" target="_blank" rel="noreferrer">NASA Open APIs ↗</a><a href="https://ll.thespacedevs.com/docs" target="_blank" rel="noreferrer">Launch Library 2 docs ↗</a></div>
+      </footer>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
